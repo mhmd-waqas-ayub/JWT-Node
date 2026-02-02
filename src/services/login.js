@@ -40,6 +40,29 @@ async function login(email,password) {
         
 //     }
 //  }
+// async function refreshToken(oldToken) {
+//   try {
+//     // Verify old token
+//     const decoded = verifyToken(oldToken);
+//     if (!decoded) {
+//       throw new Error("Invalid token");
+//     }
+
+//     // Find user
+//     const user = await User.findById(decoded.id);
+//     if (!user) {
+//       throw new Error("User not found");
+//     }
+
+//     // Generate new token
+//     const newToken = generateToken(user);
+//     return newToken;
+
+//   } catch (error) {
+//     console.log("Refresh Token Error:", error.message);
+//     throw new Error("Invalid Token");
+//   }
+// }
 async function refreshToken(oldToken) {
   try {
     // Verify old token
@@ -48,7 +71,7 @@ async function refreshToken(oldToken) {
       throw new Error("Invalid token");
     }
 
-    // Find user
+    // Find user using decoded.id (NOT _id)
     const user = await User.findById(decoded.id);
     if (!user) {
       throw new Error("User not found");
@@ -63,6 +86,7 @@ async function refreshToken(oldToken) {
     throw new Error("Invalid Token");
   }
 }
+
 
 module.exports={login,
     refreshToken
